@@ -1,0 +1,31 @@
+version: '3.8'
+services:
+  reg12345_web:
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      - 25RP18152_shareride_db 
+    environment:
+      DB_HOST: localhost
+      DB_NAME: 25RP18152_shareride_db 
+      DB_USER: root
+      DB_PASS: 
+    volumes:
+      - ./src:/var/www/html
+  reg12345_db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: 
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./init_db.sql:/docker-entrypoint-initdb.d/init_db.sql
+  reg12345_adminer:
+    image: adminer
+    ports:
+      - 8081:8080
+    depends_on:
+      - 25RP18152_shareride_db 
+
+volumes:
+  db_data:
